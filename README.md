@@ -1,28 +1,30 @@
 # Домашнее задание 2.1. Автоматизация тестирования мобильных приложений
 
-## Задача 2. Экран с вкладками
+## 1. Android Studio
 
-Тест `TabsTest` открывает `MainActivity`, проверяет, что `TAB 1` выбрана и виден текст `Page: 1`, нажимает `TAB 2` и проверяет, что она выбрана и виден текст `Page: 2`.
+Android Studio установлена на ПК. Лекционный проект `lesson_sample_app` собрался в GitHub Actions и запустился на эмуляторе Android 12. Проверку APK на телефоне и запуск по USB пропустил, потому что Android-телефона у меня нет.
 
-[Код теста](hw_app/app/src/androidTest/java/com/netology/tabbedapplication/TabsTest.java)
+## 2. Экран с вкладками
 
-GitHub Actions собрал оба проекта, запустил лекционное приложение на эмуляторе Android 12 (API 31) и успешно выполнил один тест `TabsTest`. [Результат запуска](https://github.com/kiryasafonov90-code/mqa-2-1-espresso/actions/runs/50733570775)
+Добавил тест Espresso в проект `hw_app`. Тест выполняет три шага.
 
-Тест Espresso написан вручную. Ручная проверка и запись в Espresso Test Recorder остались открытыми. При локальной попытке запуска эмулятор сообщил, что аппаратное ускорение недоступно.
+1. Открывает приложение и проверяет, что выбрана `TAB 1` и видно `Page: 1`.
+2. Нажимает на `TAB 2`.
+3. Проверяет, что выбрана `TAB 2` и видно `Page: 2`.
 
-## Как запустить
+**Результат — один тест прошёл на эмуляторе Android 12.** [Код теста](hw_app/app/src/androidTest/java/com/netology/tabbedapplication/TabsTest.java) · [Результат запуска](https://github.com/kiryasafonov90-code/mqa-2-1-espresso/actions/runs/50733570775)
 
-Понадобятся JDK 11, Android SDK Platform 31, Android SDK Build-Tools 30.0.2 и запущенный эмулятор с API 23 или выше. В Android Studio откройте каталог `hw_app` как отдельный проект и установите JDK 11 в настройках Gradle. В Windows из каталога `hw_app` выполните:
+Тест написан вручную. Локальный эмулятор не запустился, поэтому ручную проверку и запись через Espresso Test Recorder выполнить не удалось.
+
+<details>
+<summary>Как запустить тест на Windows</summary>
+
+Откройте `hw_app` в Android Studio. Для проекта нужны JDK 11, Android SDK Platform 31, Build-Tools 30.0.2 и запущенный эмулятор. Из каталога `hw_app` выполните команду.
 
 ```powershell
-.\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest
 .\gradlew.bat :app:connectedDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=com.netology.tabbedapplication.TabsTest'
 ```
 
-Для ручной проверки откройте приложение, проверьте начальное состояние `TAB 1` / `Page: 1`, нажмите `TAB 2` и проверьте `Page: 2`. Для записи сценария используйте меню Android Studio **Run → Record Espresso Test**.
+</details>
 
-## Задача 1. Android Studio
-
-Android Studio установлена. Лекционный проект находится в `lesson_sample_app`. Установка APK и запуск через USB на физическом Android-устройстве остались открытыми из-за отсутствия телефона.
-
-Исходные проекты — [Нетология, ветка mqa-video](https://github.com/netology-code/mqa-homeworks/tree/mqa-video/2.1%20auto).
+[Исходные проекты Нетологии](https://github.com/netology-code/mqa-homeworks/tree/mqa-video/2.1%20auto)
