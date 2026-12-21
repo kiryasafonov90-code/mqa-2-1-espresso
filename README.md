@@ -6,7 +6,9 @@
 
 [Код теста](hw_app/app/src/androidTest/java/com/netology/tabbedapplication/TabsTest.java)
 
-Локальная сборка прервалась на загрузке Gradle. Локальный эмулятор не запустился из-за недоступного аппаратного ускорения. Ручная проверка и запись в Espresso Test Recorder остались открытыми. Тест Espresso написан вручную.
+GitHub Actions собрал оба проекта, запустил лекционное приложение на эмуляторе Android 12 (API 31) и успешно выполнил один тест `TabsTest`. [Результат запуска](https://github.com/kiryasafonov90-code/mqa-2-1-espresso/actions/runs/50733570775)
+
+Тест Espresso написан вручную. Ручная проверка и запись в Espresso Test Recorder остались открытыми. При локальной попытке запуска эмулятор сообщил, что аппаратное ускорение недоступно.
 
 ## Как запустить
 
