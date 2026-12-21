@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Android SDK packages
-        run: sdkmanager 'platforms;android-31' 'build-tools;30.0.2'
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-31" "build-tools;30.0.2"'
       - name: Build both projects
         run: |
           export JAVA_HOME="$JAVA_HOME_11_X64"
